@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cash Net &mdash; Microcrédito para quem faz o negócio andar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --papel: #EDE8DB;
+    --papel-escuro: #E2DBC8;
+    --tinta: #1C1B16;
+    --verde: #1F4D3A;
+    --verde-escuro: #143529;
+    --ouro: #B98B2E;
+    --terra: #8B5E34;
+    --alerta: #A6392C;
+    --linha: rgba(28,27,22,0.16);
+    --sombra: 0 8px 24px rgba(28,27,22,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--papel);
+    color:var(--tinta);
+    font-family:'Source Sans 3', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,h4{
+    font-family:'Zilla Slab', serif;
+    margin:0;
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  /* ruled-paper texture */
+  .ruled{
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 37px,
+      var(--linha) 37px,
+      var(--linha) 38px
+    );
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--papel);
+    border-bottom:1px solid var(--linha);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 0;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Zilla Slab', serif;
+    font-weight:700; font-size:1.35rem;
+    text-decoration:none; color:var(--tinta);
+  }
+  .brand .selo{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--verde);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.75rem; font-weight:600; color:var(--verde);
+  }
+  .navlinks{
+    display:flex; gap:30px; list-style:none; margin:0; padding:0;
+    font-size:0.95rem;
+  }
+  .navlinks a{
+    text-decoration:none; padding-bottom:4px;
+    border-bottom:1px solid transparent;
+    transition:border-color .2s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{border-color:var(--verde);}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--verde); color:var(--papel);
+    border:none; padding:12px 22px;
+    font-family:'Source Sans 3',sans-serif; font-weight:600; font-size:0.95rem;
+    border-radius:2px; cursor:pointer; text-decoration:none;
+    transition:background .2s ease, transform .15s ease;
+  }
+  .btn:hover{background:var(--verde-escuro);}
+  .btn:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible{
+    outline:3px solid var(--ouro); outline-offset:2px;
+  }
+  .btn-ghost{
+    background:transparent; color:var(--tinta); border:1px solid var(--tinta);
+  }
+  .btn-ghost:hover{background:var(--tinta); color:var(--papel);}
+  .menu-toggle{display:none; background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--tinta);}
+
+  @media (max-width:860px){
+    .navlinks{
+      position:fixed; inset:66px 0 0 0; background:var(--papel);
+      flex-direction:column; padding:30px 28px; gap:22px;
+      transform:translateX(100%); transition:transform .25s ease;
+      font-size:1.1rem; height:100vh;
+    }
+    .navlinks.open{transform:translateX(0);}
+    .nav .btn{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; align-items:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--terra); margin-bottom:18px; display:block;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 5vw, 3.6rem);
+    line-height:1.06;
+    color:var(--verde-escuro);
+  }
+  .hero h1 em{
+    font-style:normal; color:var(--ouro);
+  }
+  .hero p.lead{
+    font-size:1.15rem; max-width:46ch; margin:22px 0 32px; color:#3a382f;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+
+  /* receipt card - signature element preview in hero */
+  .recibo{
+    background:#fff;
+    border:1px solid var(--linha);
+    box-shadow:var(--sombra);
+    padding:30px 26px;
+    position:relative;
+    transform:rotate(1.2deg);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .recibo::before{
+    content:"";
+    position:absolute; top:-10px; left:20px; right:20px; height:10px;
+    background:
+      radial-gradient(circle at 6px 0, transparent 6px, #fff 7px) repeat-x;
+    background-size:16px 10px;
+  }
+  .recibo-title{
+    font-family:'Zilla Slab', serif; font-weight:600; font-size:1.05rem;
+    display:flex; justify-content:space-between; border-bottom:1px dashed var(--linha);
+    padding-bottom:12px; margin-bottom:14px; color:var(--verde-escuro);
+  }
+  .recibo-row{display:flex; justify-content:space-between; font-size:0.88rem; padding:6px 0; color:#4a483d;}
+  .recibo-row strong{color:var(--tinta); font-weight:600;}
+  .recibo-total{
+    margin-top:14px; padding-top:14px; border-top:1px dashed var(--linha);
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .recibo-total .valor{font-size:1.5rem; color:var(--verde); font-weight:600;}
+  .selo-aprovado{
+    position:absolute; bottom:-14px; right:-10px;
+    border:2px solid var(--alerta); color:var(--alerta);
+    padding:6px 14px; transform:rotate(-8deg);
+    font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    font-weight:600; background:rgba(237,232,219,0.9);
+    border-radius:3px;
+  }
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .recibo{transform:none; margin-top:10px;}
+  }
+
+  /* ---------- TRUST STRIP ---------- */
+  .trust{
+    background:var(--verde-escuro); color:var(--papel);
+    padding:20px 0;
+  }
+  .trust .wrap{
+    display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace; font-size:0.85rem;
+  }
+  .trust span strong{
+    display:block; font-family:'Zilla Slab',serif; font-size:1.5rem; font-weight:700; color:var(--ouro);
+  }
+
+  /* ---------- SECTION generic ---------- */
+  section{padding:86px 0;}
+  .section-head{max-width:640px; margin-bottom:50px;}
+  .section-head .eyebrow{margin-bottom:12px;}
+  .section-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem); color:var(--verde-escuro);}
+  .section-head p{color:#4a483d; margin-top:14px; font-size:1.05rem;}
+
+  /* ---------- PRODUTOS ---------- */
+  .produtos-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--linha); border:1px solid var(--linha);
+  }
+  .produto{
+    background:var(--papel); padding:34px 28px;
+    transition:background .2s ease;
+  }
+  .produto:hover{background:var(--papel-escuro);}
+  .produto .num{
+    font-family:'IBM Plex Mono',monospace; color:var(--ouro); font-size:0.85rem;
+  }
+  .produto h3{margin:14px 0 10px; font-size:1.3rem; color:var(--verde-escuro);}
+  .produto p{margin:0 0 16px; color:#4a483d; font-size:0.96rem;}
+  .produto .faixa{
+    font-family:'IBM Plex Mono',monospace; font-size:0.85rem;
+    border-top:1px dashed var(--linha); padding-top:12px; color:var(--terra);
+  }
+  @media (max-width:860px){.produtos-grid{grid-template-columns:1fr;}}
+
+  /* ---------- SIMULADOR (signature) ---------- */
+  .simulador{
+    background:var(--verde-escuro); color:var(--papel);
+  }
+  .simulador .section-head p{color:#c9d4c9;}
+  .simulador .section-head .eyebrow{color:var(--ouro);}
+  .sim-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:start;
+  }
+  .campo{margin-bottom:30px;}
+  .campo label{
+    display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem; margin-bottom:10px; color:#c9d4c9;
+  }
+  .campo label .valor-live{color:var(--ouro); font-weight:600;}
+  input[type=range]{
+    width:100%; -webkit-appearance:none; appearance:none;
+    height:2px; background:rgba(237,232,219,0.35); border-radius:0; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; appearance:none;
+    width:18px; height:18px; border-radius:50%;
+    background:var(--ouro); border:3px solid var(--verde-escuro);
+    cursor:pointer; margin-top:-8px;
+    box-shadow:0 0 0 1px var(--ouro);
+  }
+  input[type=range]::-moz-range-thumb{
+    width:18px; height:18px; border-radius:50%;
+    background:var(--ouro); border:3px solid var(--verde-escuro); cursor:pointer;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:rgba(237,232,219,0.35);}
+
+  .recibo.sim-recibo{transform:none; position:sticky; top:100px;}
+  .recibo.sim-recibo .recibo-row strong{color:var(--tinta);}
+  .aviso-sim{font-size:0.78rem; color:#c9d4c9; margin-top:18px; font-family:'IBM Plex Mono',monospace;}
+
+  @media (max-width:860px){
+    .sim-grid{grid-template-columns:1fr;}
+    .recibo.sim-recibo{position:static;}
+  }
+
+  /* ---------- PASSOS ---------- */
+  .passos{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    counter-reset:passo;
+  }
+  .passo{
+    position:relative; padding:0 24px 0 0;
+    border-right:1px dashed var(--linha);
+  }
+  .passo:last-child{border-right:none;}
+  .passo .num{
+    font-family:'Zilla Slab',serif; font-size:2.6rem; font-weight:700;
+    color:var(--papel-escuro); -webkit-text-stroke:1.5px var(--verde);
+    display:block; margin-bottom:12px;
+  }
+  .passo h3{font-size:1.1rem; margin-bottom:8px; color:var(--verde-escuro);}
+  .passo p{font-size:0.92rem; color:#4a483d; margin:0;}
+  @media (max-width:860px){
+    .passos{grid-template-columns:1fr; gap:34px;}
+    .passo{border-right:none; border-bottom:1px dashed var(--linha); padding-bottom:24px;}
+  }
+
+  /* ---------- REQUISITOS ---------- */
+  .requisitos{
+    display:grid; grid-template-columns:1fr 1fr; gap:60px;
+  }
+  .lista-check{list-style:none; margin:0; padding:0;}
+  .lista-check li{
+    display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--linha);
+    font-size:0.98rem;
+  }
+  .lista-check li:first-child{padding-top:0;}
+  .lista-check .marca{
+    font-family:'IBM Plex Mono',monospace; color:var(--verde); font-weight:600; flex-shrink:0;
+  }
+  .doc-card{
+    background:#fff; border:1px solid var(--linha); padding:30px; box-shadow:var(--sombra);
+  }
+  .doc-card h3{color:var(--verde-escuro); margin-bottom:16px; font-size:1.15rem;}
+  @media (max-width:860px){.requisitos{grid-template-columns:1fr;}}
+
+  /* ---------- TESTEMUNHOS ---------- */
+  .testemunhos-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:26px;
+  }
+  .testemunho{
+    background:#fff; border:1px solid var(--linha); padding:28px;
+    display:flex; flex-direction:column; gap:16px;
+  }
+  .testemunho p{margin:0; font-size:1rem; color:#3a382f; font-style:italic;}
+  .testemunho .quem{
+    font-family:'IBM Plex Mono',monospace; font-size:0.82rem; color:var(--terra);
+    border-top:1px dashed var(--linha); padding-top:14px;
+  }
+  @media (max-width:860px){.testemunhos-grid{grid-template-columns:1fr;}}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--linha);}
+  .faq-item summary{
+    cursor:pointer; list-style:none; padding:22px 0;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+    font-family:'Zilla Slab',serif; font-weight:600; font-size:1.1rem;
+    color:var(--verde-escuro);
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:"+"; font-family:'IBM Plex Mono',monospace; font-size:1.4rem; color:var(--ouro); flex-shrink:0;
+  }
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{margin:0 0 24px; color:#4a483d; max-width:70ch;}
+
+  /* ---------- CTA / CONTACTO ---------- */
+  .cta-final{
+    background:var(--tinta); color:var(--papel); text-align:center;
+  }
+  .cta-final h2{font-size:clamp(1.9rem,4vw,2.8rem); margin-bottom:18px;}
+  .cta-final p{color:#c9c6ba; max-width:52ch; margin:0 auto 32px; font-size:1.05rem;}
+
+  form.contacto{
+    max-width:560px; margin:0 auto; text-align:left;
+    display:grid; gap:18px;
+  }
+  form.contacto .row2{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  form.contacto label{font-family:'IBM Plex Mono',monospace; font-size:0.8rem; color:#c9c6ba; margin-bottom:6px; display:block;}
+  form.contacto input, form.contacto select, form.contacto textarea{
+    width:100%; padding:12px 14px; background:#2a291f; border:1px solid rgba(237,232,219,0.25);
+    color:var(--papel); font-family:'Source Sans 3',sans-serif; font-size:0.95rem; border-radius:2px;
+  }
+  form.contacto ::placeholder{color:#8a877a;}
+  .form-msg{font-family:'IBM Plex Mono',monospace; font-size:0.85rem; margin-top:6px; min-height:20px; color:var(--ouro);}
+
+  footer{
+    background:var(--verde-escuro); color:#c9d4c9; padding:40px 0; font-size:0.85rem;
+  }
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; align-items:center;}
+  footer a{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav wrap">
+    <a href="#" class="brand"><span class="selo">CN</span>Cash Net</a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#simulador">Simulador</a></li>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#faq">Perguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <a href="#contacto" class="btn">Pedir crédito</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Cash Net Microcrédito &middot; 300 a +3000 Mt</span>
+      <h1>O capital que falta para o seu negócio dar <em>o próximo passo</em>.</h1>
+      <p class="lead">Financiamos comerciantes, produtores e prestadores de serviços que não encontram resposta na banca tradicional. Sem burocracia longa, com acompanhamento real so na Cash Net.</p>
+      <div class="hero-ctas">
+        <a href="#simulador" class="btn">Simular o meu crédito</a>
+        <a href="#como-funciona" class="btn btn-ghost">Como funciona</a>
+      </div>
+    </div>
+    <div class="recibo" aria-hidden="true">
+      <div class="recibo-title"><span>Proposta</span><span>Nº 00842</span></div>
+      <div class="recibo-row"><span>Finalidade</span><strong>Compra de stock</strong></div>
+      <div class="recibo-row"><span>Montante</span><strong>+3000 Mt</strong></div>
+      <div class="recibo-row"><span>Prazo</span><strong>30 dias</strong></div>
+      <div class="recibo-row"><span>Taxa (TAN)</span><strong>35%</strong></div>
+      <div class="recibo-total"><span>Prestação mensal</span><span class="valor">1050 Mt</span></div>
+      <div class="selo-aprovado">Pré-aprovado</div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span><strong>1982 anual </strong>negócios financiados</span>
+    <span><strong>   24h a 48h</h2></strong>tempo médio de resposta</span>
+    <span><strong>300&ndash;3000 Mt</strong>faixa de financiamento</span>
+    <span><strong> 3 a  30</strong>dias de prazo</span>
+  </div>
+</div>
+
+<section id="produtos">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Produtos</span>
+      <h2>Um crédito para cada fase do negócio</h2>
+      <p>Cada linha foi pensada para uma necessidade concreta &mdash; escolha a que corresponde ao seu momento.</p>
+    </div>
+    <div class="produtos-grid">
+      <div class="produto">
+        <span class="num">01</span>
+        <h3>Arranque</h3>
+        <p>Para quem está a abrir o primeiro negócio: equipamento, licenças e primeiro stock.</p>
+        <div class="faixa">+300   &ndash; 500 Mt · até 5 dias</div>
+      </div>
+      <div class="produto">
+        <span class="num">02</span>
+        <h3>Fundo de maneio</h3>
+        <p>Liquidez para comprar mercadoria, pagar fornecedores ou atravessar época baixa.</p>
+        <div class="faixa">+500 &ndash; 800 Mt · até 30 dias</div>
+      </div>
+      <div class="produto">
+        <span class="num">03</span>
+        <h3>Expansão</h3>
+        <p>Para negócios já estabelecidos que querem abrir um segundo ponto de venda ou contratar.</p>
+        <div class="faixa">3000 Mt &ndash;  4050 Mt · até 30 dias</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="simulador" id="simulador">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Simulador</span>
+      <h2>Veja a prestação antes de pedir</h2>
+      <p>Ajuste o montante e o prazo. Os valores são indicativos e não constituem uma proposta vinculativa para Cash Net.</p>
+    </div>
+    <div class="sim-grid">
+      <div>
+        <div class="campo">
+          <label for="montante">Montante pretendido <span class="valor-live" id="montanteLabel"> 3000Mt </span></label>
+          <input type="range" id="montante" min="300" max="3000" step="100" value="3000">
+        </div>
+        <div class="campo">
+          <label for="prazo">Prazo de pagamento <span class="valor-live" id="prazoLabel">3 dias</span></label>
+          <input type="range" id="prazo" min="3" max="30" step="1" value="30">
+        </div>
+        <div class="campo">
+          <label for="finalidade">Finalidade do crédito</label>
+          <select id="finalidade" style="width:100%; padding:12px 14px; background:#2a291f; border:1px solid rgba(237,232,219,0.25); color:var(--papel); font-family:'Source Sans 3',sans-serif; font-size:0.95rem; border-radius:2px;">
+            <option>Compra de stock</option>
+            <option>Equipamento</option>
+            <option>Fundo de maneio</option>
+            <option>Expansão do negócio</option>
+            <option>Outro</option>
+          </select>
+        </div>
+      </div>
+      <div class="recibo sim-recibo">
+        <div class="recibo-title"><span>Simulação</span><span id="simNumero">Nº 00842</span></div>
+        <div class="recibo-row"><span>Finalidade</span><strong id="simFinalidade">Compra de stock</strong></div>
+        <div class="recibo-row"><span>Montante</span><strong id="simMontante">3000Mt</strong></div>
+        <div class="recibo-row"><span>Prazo</span><strong id="simPrazo">30dias</strong></div>
+        <div class="recibo-row"><span>Taxa (TAN)</span><strong id="simTaxa">30%</strong></div>
+        <div class="recibo-total"><span>Prestação mensal</span><span class="valor" id="simPrestacao">158 mt</span></div>
+        <div class="selo-aprovado">Estimativa</div>
+      </div>
+    </div>
+    <p class="aviso-sim">* indicativa de 35,0%. A taxa final depende da análise de risco e do histórico do negócio.</p>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do pedido ao dinheiro em conta</h2>
+      <p>Quatro etapas, por esta ordem &mdash; cada uma depende da anterior.</p>
+    </div>
+    <div class="passos">
+      <div class="passo">
+        <span class="num">1</span>
+        <h3>Simula e pede</h3>
+        <p>Preenche o pedido online em 5 minutos, sem sair de casa.</p>
+      </div>
+      <div class="passo">
+        <span class="num">2</span>
+        <h3>Envia os documentos</h3>
+        <p>Identificação, comprovativo de atividade e três meses de movimento de negócio.</p>
+      </div>
+      <div class="passo">
+        <span class="num">3</span>
+        <h3>Análise e resposta</h3>
+        <p>Um gestor de crédito analisa o caso e responde em até 24 horas úteis.</p>
+      </div>
+      <div class="passo">
+        <span class="num">4</span>
+        <h3>recebes o valor</h3>
+        <p>Assinatura do contrato e transferência para a tua conta em 24 horas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="requisitos" style="background:var(--papel-escuro);">
+  <div class="wrap requisitos">
+    <div>
+      <span class="eyebrow">Requisitos</span>
+      <h2 style="margin-bottom:22px; color:var(--verde-escuro);">Quem pode pedir</h2>
+      <ul class="lista-check">
+        <li><span class="marca">✓</span>Ter entre 18 e 70 anos.</li>
+        <li><span class="marca">✓</span>Exercer uma atividade económica, formal ou informal, há pelo menos 6 meses.</li>
+        <li><span class="marca">✓</span>Não constar em listas de incumprimento de crédito.</li>
+        <li><span class="marca">✓</span>Ter uma conta bancária ou conta de pagamento em seu nome.</li>
+        <li><span class="marca">✓</span>Residir no território onde a Crescer opera.</li>
+      </ul>
+    </div>
+    <div class="doc-card">
+      <h3>Documentos a preparar</h3>
+      <ul class="lista-check">
+        <li><span class="marca">01</span>Cartão de cidadão ou documento de identificação válido.</li>
+        <li><span class="marca">02</span>Comprovativo de morada recente.</li>
+        <li><span class="marca">03</span>Comprovativo da atividade (recibos, licença, registo).</li>
+        <li><span class="marca">04</span>Extratos bancários dos últimos 3 meses.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quem já usou</span>
+      <h2>Negócios  com a Cash Net São reais</h2>
+    </div>
+    <div class="testemunhos-grid">
+      <div class="testemunho">
+        <p>"Consegui renovar o stock da mercearia antes do Natal. A resposta veio em dois dias."</p>
+        <div class="quem">Cash Net. &middot; Mercearia, Setúbal</div>
+      </div>
+      <div class="testemunho">
+        <p>"Usei o crédito para comprar uma máquina de costura industrial. A prestação encaixa bem no meu orçamento."</p>
+        <div class="quem">Cash Net. &middot; Confeção, Braga</div>
+      </div>
+      <div class="testemunho">
+        <p>"Nunca tinha conseguido crédito no banco por não ter recibos verdes há tempo suficiente. Aqui consegui."</p>
+        <div class="quem">Cash Net. &middot; Cabeleireira, Faro</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="background:var(--papel-escuro);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Perguntas frequentes</span>
+      <h2 style="color:var(--verde-escuro);">Antes de pedir</h2>
+    </div>
+    <div>
+      <details class="faq-item" open>
+        <summary>Preciso de fiador ou garantia?</summary>
+        <p>Para montantes até 3 000 Mt normalmente não é exigida garantia real. Acima desse valor, a equipa de crédito pode pedir um fiador ou um bem como garantia, avaliado caso a caso.</p>
+      </details>
+      <details class="faq-item">
+        <summary>O que acontece se atrasar uma prestação?</summary>
+        <p>Contacta a equipa antes da data de vencimento &mdash; em muitos casos é possível ajustar o plano de pagamento. Atrasos não comunicados geram juros de mora conforme o contrato assinado.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso pedir se o negócio for informal?</summary>
+        <p>Sim. Analisamos o histórico assim 
+          de atividade mesmo sem recibos formais, através de extratos bancários e outros comprovativos de movimento.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quanto tempo demora até o dinheiro chegar?</summary>
+        <p>Em média, 24
+           horas úteis entre a submissão completa dos documentos e a resposta, e mais 48 horas até a transferência.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta-final" id="contacto">
+  <div class="wrap">
+    <h2>Pronto para começar?</h2>
+    <p>Deixa os teus dados e um gestor de crédito entra em contacto no próprio dia útil.</p>
+    <form class="contacto" id="formContacto">
+      <div class="row2">
+        <div>
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" placeholder="O teu nome" required>
+        </div>
+        <div>
+          <label for="telefone">Telefone</label>
+          <input type="tel" id="telefone 
+          " placeholder="9xx xxx xxx" required>
+        </div>
+      </div>
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="ocupacional@exemplo.pt" required>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="montantePretendido">Montante pretendido</label>
+          <input type="text" id="montantePretendido" placeholder="Ex.: 2 500 menuToggle">
+        </div>
+        <div>
+          <label for="negocio">Tipo de negócio</label>
+          <input type="text" id="negocio" placeholder="Ex.: mercearia, cabeleireiro...">
+        </div>
+      </div>
+      <div>
+        <label for="mensagem">Mensagem (opcional)</label>
+        <textarea id="mensagem" rows="3" placeholder="Conta-nos um pouco sobre o teu pedido"></textarea>
+      </div>
+      <button type="submit" class="btn" style="justify-self:start;">Enviar pedido</button>
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cash Net      Entidade 100% Online 
+      Cashnet.com             +258 869612089  </span>
+    <span><a href="#faq">Perguntas</a> &middot; <a href="#contacto">Contacto</a></span>
+  </div>
+</footer>
+
+<script>
+  // menu mobile
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('navlinks');
+  toggle.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    nav.classList.remove('open');
+    toggle.setAttribute('aria-expanded', false);
+    toggle.textContent = '☰';
+  }));
+
+  // simulador
+  const montante = document.getElementById('montante');
+  const prazo = document.getElementById('prazo');
+  const finalidade = document.getElementById('finalidade');
+  const TAN = 0.079;
+
+  function formatarEuro(v){
+    return v.toLocaleString('pt-PT', {maximumFractionDigits:0}) + ' €';
+  }
+
+  function calcularPrestacao(principal, meses, taxaAnual){
+    const taxaMensal = taxaAnual / 12;
+    if (taxaMensal === 0) return principal / meses;
+    const fator = Math.pow(1 + taxaMensal, meses);
+    return principal * (taxaMensal * fator) / (fator - 1);
+  }
+
+  function atualizarSimulador(){
+    const m = parseInt(montante.value, 10);
+    const p = parseInt(prazo.value, 10);
+    const prestacao = calcularPrestacao(m, p, TAN);
+
+    document.getElementById('montanteLabel').textContent = formatarEuro(m);
+    document.getElementById('prazoLabel').textContent = p + (p === 1 ? ' mês' : ' meses');
+
+    document.getElementById('simMontante').textContent = formatarEuro(m);
+    document.getElementById('simPrazo').textContent = p + (p === 1 ? ' mês' : ' meses');
+    document.getElementById('simFinalidade').textContent = finalidade.value;
+    document.getElementById('simPrestacao').textContent = formatarEuro(Math.round(prestacao));
+  }
+
+  [montante, prazo, finalidade].forEach(el => el.addEventListener('input', atualizarSimulador));
+  atualizarSimulador();
+
+  // formulário (demonstração — sem envio real)
+  const form = document.getElementById('formContacto');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    msg.textContent = 'Pedido registado. A nossa equipa entra em contacto em breve.';
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
